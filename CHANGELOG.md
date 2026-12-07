@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.0
+
+- Filter reported characters with `--only-flagged`.
+- Preserve original UTF-8 file line endings.
+- Add version output and CLI regression tests.
+
 ## 0.1.0
 
 - Initial CLI implementation.
