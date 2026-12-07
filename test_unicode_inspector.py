@@ -14,3 +14,25 @@ class Tests(unittest.TestCase):
         self.assertEqual(inspect('e\u0301')['normalization']['NFC'], 'é')
     def test_empty(self):
         self.assertEqual(inspect('')['characters'], [])
+
+    def test_cli_flagged(self):
+        import subprocess, sys, json
+        result = subprocess.run([sys.executable, '-m', 'unicode_inspector', 'a６', '--only-flagged', '--json'], capture_output=True, text=True, check=True)
+        data = json.loads(result.stdout)
+        self.assertEqual(data['length'], 2)
+        self.assertEqual(data['reported_characters'], 1)
+        self.assertEqual(data['characters'][0]['codepoint'], 'U+FF16')
+
+    def test_file_preserves_newlines(self):
+        import tempfile, subprocess, sys, json
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / 'sample.txt'
+            p.write_bytes(b'a\r\nb')
+            result = subprocess.run([sys.executable, '-m', 'unicode_inspector', '--file', str(p), '--json'], capture_output=True, text=True, check=True)
+            self.assertEqual(json.loads(result.stdout)['length'], 4)
+
+    def test_cli_version(self):
+        import subprocess, sys
+        result = subprocess.run([sys.executable, '-m', 'unicode_inspector', '--version'], capture_output=True, text=True, check=True)
+        self.assertIn('0.2.0', result.stdout)
