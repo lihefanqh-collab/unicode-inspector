@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lihefanqh-collab-unicode-inspector"
+version = "0.1.0"
+description = "Inspect Unicode code points, normalization and hidden formatting characters."
+readme = "README.md"
+requires-python = ">=3.9"
+license = {file = "LICENSE"}
+dependencies = []
+authors = [{name = "lihefanqh-collab"}]
+
+[project.urls]
+Homepage = "https://github.com/lihefanqh-collab/unicode-inspector"
+Issues = "https://github.com/lihefanqh-collab/unicode-inspector/issues"
+
+[project.scripts]
+unicode-inspector = "unicode_inspector:main"
+
+[tool.setuptools]
+py-modules = ["unicode_inspector"]
