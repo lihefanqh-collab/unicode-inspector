@@ -34,19 +34,25 @@ def main():
     p.add_argument('text', nargs='?')
     p.add_argument('--file', type=Path)
     p.add_argument('--json', action='store_true')
+    p.add_argument('--only-flagged', action='store_true', help='Show only characters with flags')
+    p.add_argument('--version', action='version', version='%(prog)s 0.2.0')
     a = p.parse_args()
     if a.file and a.text is not None:
         p.error('choose text or --file, not both')
     try:
-        data = inspect(a.file.read_text(encoding='utf-8') if a.file else a.text if a.text is not None else sys.stdin.read())
+        data = inspect(a.file.read_bytes().decode('utf-8') if a.file else a.text if a.text is not None else sys.stdin.read())
     except (OSError, UnicodeError) as e:
         p.exit(2, f'{e}\n')
+    if a.only_flagged:
+        data['characters'] = [row for row in data['characters'] if row['flags']]
+    data['reported_characters'] = len(data['characters'])
     if a.json:
         print(json.dumps(data, ensure_ascii=True, indent=2))
     else:
         for r in data['characters']:
             print(f"{r['index']:>4} {r['codepoint']:>9} {ascii(r['character']):>14} {r['name']} [{', '.join(r['flags'])}]")
         print('Code points:', data['length'])
+        print('Reported characters:', data['reported_characters'])
         for k, v in data['normalization'].items():
             print(f'{k}: {ascii(v)}')
 
