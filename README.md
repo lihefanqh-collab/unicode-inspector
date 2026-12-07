@@ -1,22 +1,52 @@
 # Unicode Inspector
 
-Inspect text at the code-point level. Reveal formatting controls, combining marks, whitespace and compatibility variants.
+[简体中文](README.zh-CN.md) · [MIT License](LICENSE) · [Changelog](CHANGELOG.md)
 
-## Quick start
+Inspect Unicode code points, normalization and hidden formatting characters.
 
-Requires Python 3.9+; no third-party dependencies. Clone or download this repository, then run:
+![Illustrative terminal output](docs/demo.svg)
+
+## Install
+
+Python 3.9+ is required. No third-party runtime dependencies.
 
 ```sh
-python unicode_inspector.py "６⑦"
-python unicode_inspector.py --file sample.txt --json
+git clone https://github.com/lihefanqh-collab/unicode-inspector.git
+cd unicode-inspector
+python -m pip install .
 ```
 
-## Tests
+The package can also be installed in a virtual environment with:
+
+```sh
+python -m pip install "git+https://github.com/lihefanqh-collab/unicode-inspector.git"
+```
+
+This project is not currently published to PyPI.
+
+## Usage
+
+```sh
+unicode-inspector "６⑦"
+unicode-inspector --file sample.txt --json
+```
+
+Without installation, run `python unicode_inspector.py --help`.
+
+## Development and testing
 
 ```sh
 python -m unittest discover -v
 ```
 
-## Notes
+NFKC can reveal compatibility variants; it is not a comprehensive visual-confusable detector.
 
-Uses Python’s Unicode database. NFKC detects compatibility variants, not every visually confusable character. No comprehensive confusable detection is claimed.
+## Contributing
+
+Bug reports and focused pull requests are welcome. Please include a reproducible example and a test when possible.
+
+If this tool saves you time, consider starring the repository.
+
+## License
+
+[MIT](LICENSE).
