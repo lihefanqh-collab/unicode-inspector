@@ -1,5 +1,7 @@
 # Unicode Inspector
 
+[![CI](https://github.com/lihefanqh-collab/unicode-inspector/actions/workflows/ci.yml/badge.svg)](https://github.com/lihefanqh-collab/unicode-inspector/actions/workflows/ci.yml)
+
 [简体中文](README.zh-CN.md) · [MIT License](LICENSE) · [Changelog](CHANGELOG.md)
 
 Inspect Unicode code points, normalization and hidden formatting characters.
@@ -32,6 +34,15 @@ unicode-inspector --file sample.txt --json
 ```
 
 Without installation, run `python unicode_inspector.py --help`.
+
+### Find hidden or unusual characters
+
+```sh
+unicode-inspector --file sample.txt --only-flagged --json
+unicode-inspector --version
+```
+
+`--only-flagged` keeps original character positions and reports both total and displayed code-point counts. UTF-8 file input preserves CRLF line endings.
 
 ## Development and testing
 
